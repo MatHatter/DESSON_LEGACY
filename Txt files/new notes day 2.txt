@@ -1,0 +1,21 @@
+new notes day 2
+
+In the context of your code, the training parameters that could potentially be passed as additional variables to the helper functions include:
+
+Learning Rate (lr): The learning rate determines the step size during the gradient descent optimization process. It influences how much the model parameters (weights and biases) are adjusted during each iteration of training.
+Number of Epochs: The number of epochs represents the number of times the entire training dataset is passed forward and backward through the neural network. It is a hyperparameter that controls the duration of the training process.
+Batch Size: The batch size specifies the number of samples that are processed before the model's parameters are updated. Training with mini-batches instead of the entire dataset at once can help improve the efficiency of the optimization process.
+Regularization Parameter (lambda): If you're using regularization techniques like L2 regularization, the regularization parameter lambda controls the strength of regularization applied to the model's weights.
+Depending on how these parameters are used in your performance and relevance calculations, you may choose to pass them as additional arguments to your helper functions calculate_performance and calculate_relevance. For example, if the performance calculation involves monitoring changes in performance over different epochs or adjusting the calculation based on the learning rate, you might want to pass these parameters to the helper functions. Similarly, if regularization strength affects the relevance calculation, you could pass the regularization parameter lambda as well.
+
+User
+ok i can think of utilzing a lot of thresholds here what about u
+ChatGPT
+Thresholds can indeed be useful in various aspects of training and evaluation in machine learning models. Here are some potential areas where thresholds could be utilized:
+
+Convergence Threshold: During training, you might want to monitor the change in performance metrics (such as loss or accuracy) between epochs. Setting a convergence threshold could help determine when to stop training, i.e., when the performance metrics stop improving significantly.
+Regularization Threshold: If you're using regularization techniques, such as L2 regularization, you could define a threshold for the regularization parameter lambda. This threshold could determine the strength of regularization applied, based on the model's complexity or other factors.
+Prediction Threshold: In classification tasks, you might use a threshold to convert raw model outputs (e.g., probabilities) into class predictions. Adjusting this threshold can influence the trade-off between precision and recall in the model's predictions.
+Relevance Threshold: When calculating relevance metrics for individual models in an ensemble, you could set a threshold to determine whether a model's performance warrants its inclusion in the ensemble. Models below this threshold might be pruned from the ensemble to improve efficiency.
+Performance Improvement Threshold: During training, you could define a threshold for performance improvement between epochs. If the improvement falls below this threshold, it could trigger actions such as adjusting the learning rate or early stopping.
+Utilizing thresholds effectively requires careful consideration of the specific problem domain, the characteristics of the data, and the behavior of the model during training and evaluation. Adjusting thresholds can significantly impact the performance and behavior of machine learning models, so it's essential to experiment and validate the chosen thresholds thoroughly.

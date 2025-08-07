@@ -1,0 +1,12 @@
+| Fruit ID | Type   | Color 1 | Color 2 | Color 3 | Size 1 | Size 2 | Size 3 | Weight | Sweetness | Texture |
+|----------|--------|---------|---------|---------|--------|--------|--------|--------|-----------|---------|
+| 1        | Apple  | Red     | Green   |         | Small  |        |        | Light  | High      | Smooth  |
+| 2        | Banana | Yellow  |         |         | Medium |        |        | Medium | Medium    | Soft    |
+| 3        | Cherry | Red     |         |         | Tiny   |        |        | Light  | High      | Firm    |
+| 4        | Grape  | Purple  | Green   |         | Tiny   |        |        | Light  | High      | Smooth  |
+| 5        | Lemon  | Yellow  |         |         | Small  |        |        | Light  | Low       | Bumpy   |
+| 6        | Mango  | Yellow  | Red     | Green   | Large  |        |        | Heavy  | High      | Smooth  |
+| 7        | Orange | Orange  |         |         | Medium |        |        | Medium | Medium    | Bumpy   |
+| 8        | Peach  | Orange  | Red     |         | Medium |        |        | Medium | High      | Fuzzy   |
+| 9        | Pear   | Green   | Yellow  |         | Large  |        |        | Heavy  | Low       | Smooth  |
+| 10       | Plum   | Purple  |         |         | Small  |        |        | Light  | Medium    | Smooth  |

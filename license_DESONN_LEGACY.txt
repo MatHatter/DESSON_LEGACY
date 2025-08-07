@@ -1,0 +1,21 @@
+Copyright (c) Mathew Fok
+
+This software and its contents are provided for **reference and educational purposes only**.
+
+**Commercial and non-commercial use of this code or any derivative for profit is strictly prohibited** without **prior written permission** from the copyright holder.
+
+You are NOT allowed to:
+
+- Use this codebase or derivatives in any product or service that generates revenue, directly or indirectly.
+- Sell, license, or sublicense this codebase or derivatives.
+- Use this software in any paid consulting or business project.
+
+To request permission for use, contact:
+
+📧 Mathew Fok  
+📨 quiksilver67213@yahoo.com
+
+All rights not explicitly granted herein are reserved.
+
+This license applies to this repository (`desonn_legacy`) and all associated files.
+

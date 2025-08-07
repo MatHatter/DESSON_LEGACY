@@ -1,0 +1,111 @@
+quantization_error <- function(SONN, Rdata) {
+    # Check if SONN$weights and Rdata are matrices
+    if (!is.matrix(SONN$weights) || !is.matrix(Rdata)) {
+        stop("Both SONN$weights and Rdata must be matrices.")
+    }
+
+    # Convert Rdata to a numeric matrix if it's not already
+    if (!is.matrix(Rdata)) {
+        Rdata <- as.matrix(Rdata)
+    }
+
+    # Check if SONN weights are numeric matrices
+    if (!is.numeric(SONN$weights)) {
+        SONN$weights <- as.matrix(SONN$weights)
+    }
+
+    # Calculate the distance between each Rdata point and its closest neuron
+    distances <- apply(Rdata, 1, function(x) {
+       
+##########################################
+
+########
+	 min_dist <- Inf  # Initialize minimum distance
+        
+        # Loop through each neuron's weight vector
+        for (w in SONN$weights) {
+            # Calculate Euclidean distance between the input point and the neuron's weight vector
+            dist <- sqrt(sum((x - w)^2))
+            
+            # Update minimum distance if necessary
+            if (dist < min_dist) {
+                min_dist <- dist
+            }
+        }
+        
+        min_dist  # Return the minimum distance for the current Rdata point
+    })
+
+    # Return the average distance
+    mean(distances, na.rm = TRUE)  # Remove NA values when calculating the mean
+}
+
+
+#############################################
+
+# Calculate the distance between each Rdata point and its closest neuron
+distances <- apply(Rdata, 1, function(x) {
+    # Apply function to calculate distance from x to each neuron's weight vector
+    neuron_distances <- apply(SONN$weights, 1, function(w) {
+        # Calculate Euclidean distance between the input point and the neuron's weight vector
+        dist <- sqrt(sum((x - w)^2))
+        
+        # Return the distance
+        dist
+    })
+    
+    # Return the minimum distance for the current Rdata point
+    min_dist <- min(neuron_distances)
+    min_dist  # Return the minimum distance for the current Rdata point
+})
+
+
+################if not numeric
+
+You’re correct that in many cases, training data (Rdata) can contain non-numeric data, such as categorical variables. However, when working with neural networks, including Self-Organizing Maps (SOMs) or other types of regression neural networks, the input data typically needs to be numeric. This is because the operations within the network, such as calculating distances (which is done in the quantization_error function), require numeric values.
+
+If your training data contains non-numeric data, you would usually preprocess it to convert it into a numeric format. This could involve:
+
+Encoding categorical variables using techniques like one-hot encoding or label encoding.
+Normalizing or scaling the data so that all features contribute equally to the distance calculations.
+Here’s an example of how you might modify the quantization_error function to handle non-numeric data by including a preprocessing step:
+
+R
+
+quantization_error <- function(SONN, Rdata) {
+    # Preprocess Rdata to ensure it is numeric
+    Rdata <- preprocess_data(Rdata)
+    
+    # Ensure both SONN$weights and Rdata are numeric matrices
+    if (!is.matrix(SONN$weights) || !is.matrix(Rdata)) {
+        stop("Both SONN$weights and Rdata must be matrices.")
+    }
+    if (!is.numeric(SONN$weights) || !is.numeric(Rdata)) {
+        stop("Both SONN$weights and Rdata must be numeric matrices.")
+    }
+    
+    # Calculate the distance between each Rdata point and its closest neuron
+    distances <- apply(Rdata, 1, function(x) {
+        # Calculate Euclidean distance between the input point and each neuron's weight vector
+        neuron_distances <- apply(SONN$weights, 1, function(w) {
+            sqrt(sum((x - w)^2))
+        })
+        # Return the minimum distance for the current Rdata point
+        min(neuron_distances)
+    })
+    
+    # Return the average distance, which measures how well the network represents the input data
+    mean(distances, na.rm = TRUE)
+}
+
+# Example preprocessing function
+preprocess_data <- function(data) {
+    # Convert factors to numeric, scale data, etc.
+    # This is a placeholder for actual preprocessing steps
+    # ...
+    return(processed_data)
+}
+AI-generated code. Review and use carefully. More info on FAQ.
+In this example, preprocess_data is a placeholder for the actual preprocessing steps you would take to convert your data into a numeric format suitable for input into the neural network. The specifics of this function would depend on the nature of your non-numeric data and the requirements of your neural network model.
+
+Remember to test any preprocessing steps thoroughly to ensure they are appropriate for your data and model. If you need further assistance with data preprocessing or have more questions, feel free to ask!
